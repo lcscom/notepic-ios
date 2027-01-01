@@ -208,7 +208,8 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
             return
         }
         pendingPanel = completionHandler
-        let picker = UIDocumentPickerViewController(forOpeningContentTypes: WebViewController.contentTypes(parameters.acceptedMIMETypes), asCopy: true)
+        // WKOpenPanelParameters에는 accept 목록이 없어 모든 파일을 고를 수 있게 연다
+        let picker = UIDocumentPickerViewController(forOpeningContentTypes: [UTType.item], asCopy: true)
         picker.allowsMultipleSelection = parameters.allowsMultipleSelection
         picker.delegate = self
         present(picker, animated: true)
